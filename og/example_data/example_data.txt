@@ -1,0 +1,1 @@
+This folder will contain example data sets. Each data set should normally exist in a subfolder, with some explanation of what it is.

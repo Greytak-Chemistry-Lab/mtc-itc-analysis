@@ -4,13 +4,13 @@
 % Updated: August 2026 (MI)
 
 % ensure matlab-itc functions is at the top of your path 
-setup_abg('mtc-itc')
+% setup_abg('mtc-itc-analysis')
 
 %% Load experimental data
 clear;clc;
 
 inputdir=fullfile(getpref('greytaklab','customtoolboxpath'), ...
-    'mtc-itc','og','example_data','Ca_EDTA');
+    'mtc-itc-analysis','og','example_data','Ca_EDTA');
 
 % Cell array (1D) with element for each experiment with different conditions
 % Within each experiment, there is a structure array (1D) of replicates
@@ -86,7 +86,7 @@ fit=guess; % initialize fit to initial guess
 % titration points to ignore: currently applied globally
 excluded_indices=[ 1 ];
 
-% fit with varying set of parameters
+%% fit with varying set of parameters
 
 % the sequence of the 'arg_vary' should be exactly same order as the
 % variables are in for 'mymodel'. As it pulls the variable names from
@@ -94,41 +94,41 @@ excluded_indices=[ 1 ];
 
 % % % For single site association model, without LAt ==========================================================================
 % % % EDIT HERE =================================== choose parameter(s) to optimize and do fit
-% % % ======================  N   dH   K  ============
-% % arg_shared   =logical([   1   1    1 ]); % select arguments to vary: 1=global, 0=local
-% % arg_vary     =logical([   0   0    0 ]); % select arguments to vary: 1=vary, 0=fix
-% % 
-% % % specify aprropriate model in here ==============
-% % model_str = 'Lb_single_site_delta_v';
-% % 
-% % % the engine for calculating error and to produce solution(s)
-% % [rmsd, fit] = itc_global_errorfcn(expmts, guess, fit, excluded_indices, arg_vary, arg_shared,model_str);
-% % fit.RMSD = rmsd; % uJ/inj
-% % disp(fit)
-% % 
-% % % Display optimized result 
-% % my_func_plot(expmts,guess,fit,excluded_indices,model_str)
-% % % ============================================================================================================================
-
-
-% For single site exchange model, with LAt ==========================================================================
-% EDIT HERE =================================== choose parameter(s) to optimize and do fit
 % ======================  N   dH   K  ============
 arg_shared   =logical([   1   1    1 ]); % select arguments to vary: 1=global, 0=local
 arg_vary     =logical([   0   0    0 ]); % select arguments to vary: 1=vary, 0=fix
 
 % specify aprropriate model in here ==============
-model_str = 'Lb_single_site_exch_delta_v';
-LAt = @(p, Mt0) (p(1) * Mt0);   % p(1) = N1 (current iterate, for more than 1 site, p(4)=N2, p(7)=N3, ...), returns LAt :::: LAt as a function handle .
-% LAt = 5e-3; % mol/L    :::: LAt as a fixed value .
+model_str = 'Lb_single_site_delta_v';
 
 % the engine for calculating error and to produce solution(s)
-[rmsd, fit] = itc_global_errorfcn(expmts, guess, fit, excluded_indices, arg_vary, arg_shared,model_str,LAt);
+[rmsd, fit] = itc_global_errorfcn(expmts, guess, fit, excluded_indices, arg_vary, arg_shared,model_str);
 fit.RMSD = rmsd; % uJ/inj
 disp(fit)
 
 % Display optimized result 
-my_func_plot(expmts,guess,fit,excluded_indices,model_str,LAt)
+my_func_plot(expmts,guess,fit,excluded_indices,model_str)
+% ============================================================================================================================
+
+
+% For single site exchange model, with LAt ==========================================================================
+% EDIT HERE =================================== choose parameter(s) to optimize and do fit
+% ======================  N   dH   K  ============
+% arg_shared   =logical([   1   1    1 ]); % select arguments to vary: 1=global, 0=local
+% arg_vary     =logical([   0   0    0 ]); % select arguments to vary: 1=vary, 0=fix
+% 
+% % specify aprropriate model in here ==============
+% model_str = 'Lb_single_site_exch_delta_v';
+% LAt = @(p, Mt0) (p(1) * Mt0);   % p(1) = N1 (current iterate, for more than 1 site, p(4)=N2, p(7)=N3, ...), returns LAt :::: LAt as a function handle .
+% % LAt = 5e-3; % mol/L    :::: LAt as a fixed value .
+% 
+% % the engine for calculating error and to produce solution(s)
+% [rmsd, fit] = itc_global_errorfcn(expmts, guess, fit, excluded_indices, arg_vary, arg_shared,model_str,LAt);
+% fit.RMSD = rmsd; % uJ/inj
+% disp(fit)
+
+% Display optimized result 
+% my_func_plot(expmts,guess,fit,excluded_indices,model_str,LAt)
 % ============================================================================================================================
 
 

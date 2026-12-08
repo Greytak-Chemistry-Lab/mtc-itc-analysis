@@ -1,36 +1,104 @@
-# matlab toolbox for chemists: Greytak research group: TEMPLATE FOR ADDITIONAL PUBLIC MODULES
+# matlab toolbox for chemists: mtc-itc-analysis
+General information for Greytak lab’s mtc-itc-analysis
 
-This repository is a template for publicly shared extensions to the Greytak lab's "matlab toolbox for chemists" (mtc). Repos made using this template are designed to work alongside "mtc-abg-core" and various other "mtc" toolboxes, such as "mtc-abs-emis" for (primarily UV-vis and PL) spectroscopy.
+Andrew Greytak’s research lab, University of South Carolina
 
-See also our "Matlab chemist's tutorial", which is meant as an introduction to Matlab and does not depend on the custom functions in the mtc.
+NOTE: The functions and scripts in this repository depend on the core 
+setup in mtc-abg-core: you should install and configure Matlab to work 
+with that repository before attempting to use this one, and you should 
+review the guide stored there for general instructions on how our 
+repositories are organized, how to navigate help information, and how to 
+contribute changes.  
+
+This repository is intended for analysis of isothermal titration 
+calorimetry (ITC) data, with an emphasis on nanocrystals (including quantum 
+dots), supramolecular interactions, and multiple-run analysis that are not 
+easily treated with vendor software such as TA’s NanoAnalyze.
+
+Several thermodynamic models are currently available, and others are in 
+development and you can help improve them. 
 
 For more information about our laboratory see the Greytak Chemisty Lab's [GitHub Pages site](https://greytak-chemistry-lab.github.io), or our group website.
 
-## Our approach to toolbox layout
+## General Approach
 
-Each toolbox repo will contain one or more subfolders with **variations** of the toolbox itself (explained more below). One such folder is the "original" variation, "og". A user should only be using one variation at a time.
+The methods in this repo generally assume incremental titrations using an overfilled cell.
 
-Within each such variation, the following folders should exist:
+Currently, for each model, there is generally:
 
-- **example_data** (example data sets to try out the program: each data set in a subfolder, usually)
-- **functions** (programs that can be called: will be added to path)
-- **templates** (scripts and setup: these may be simple, demonstrating the behavior of the functions, or complex, loading data and generating a series of figures etc, but it's expected that they would be sample dependent and the user would copy them outside of the repository to modify for analysis of real data on specific samples)
-- **resources** (optional: non-code with background info, math derivations in Maple, etc)
+- a solving function that determines bound ligand concentration given 
+current cell composition
+- a wrapper function (called _delta_v.m) that takes in experiment 
+parameters, and builds and returns a function handle that predicts 
+experimental results for a given set of model parameters
+- a planner script that produces and displays simulated results for a set 
+of model parameters specified by the user, and saves those results to a 
+.mat file with parameters and predicted results, and a .csv file with 
+predicted results.
+- a fitting script that loads experimental results (containing at least 
+integrated heat and injected volume, exported from ITC instrument software, 
+or possibly specialized thermogram analysis routines), or calculated 
+results from one of the planners, plots them, and attempts to identify the 
+model parameters that minimize error and plot the results in an informative 
+way.
 
-Each variation should also include a README at its root level explaining what it does. The entire repo should also have a README at its root level (like this one) explaining the purpose of the toolbox, and referring to this one for a basic explanation of toolbox and repository layout.
+Our goal is that the “example_data” folder will contain, for each model:
+- representative results saved from the planner demo (in a somewhat 
+standardized pair of .mat and .csv file(s)) that can be loaded by the fitting 
+demo
+- representative experimental data (in a less standardized form, but which 
+can be loaded by the fitting demo)
 
-## Our approach to git repositories
+Functions live in the functions folder. They are not expected to change 
+with each sample: only for updates to improve them, and that will be 
+applicable to all work using the model. This folder should be added to your 
+path (and will be if you add setup_abg(‘matlab-itc’) to your startup.m file 
+or script).
 
-See our approach to git repositories as laid out in the README.md for [mtc-abg-core](https://github.com/Greytak-Chemistry-Lab/mtc-abg-core).
+Templates are provided for the planning and fitting scripts associated with 
+each model. These will usually need to be changed for each sample/experiment 
+you wish to analyze. You will probably want to make these changes not in 
+your clone, but by copying the template to another local folder and 
+renaming it for your particular data set. The demo versions of each script 
+template are designed to work on the example data “out of the box”, which 
+also creates the opportunity to improve the functionality of the planning 
+and fitting templates by contributing changes to these “demo” templates.
 
-Folders will be named (within the repo) as: "variation-version" or just "variation" for the current version of each variation.
+## Usage of this repository
 
-Example layout: (for our "matlab toolbox for chemists" core repo)
+The "og" variation is the current development version of the project, that most 
+people will use for day-to-day purposes, and to which people will contribute 
+minor changes. Within it are the following 
+subfolders:
+-	**`functions`**: Matlab functions used by the project, will be added to 
+user's path
+-	**`templates`**: Templates for Matlab scripts; may call on custom 
+functions. Will generally need to be modified for any particular data 
+set
+-	**`example_data`**: Contains representative data set(s) that can be loaded 
+by the template scripts, or by functions or GUIs in test modes, to 
+demonstrate the project and make sure things are working
+-	**`resources`**: Selected additional info, currently including:
+    - Maple workbooks solving equations relevant to several of the 
+models
+    - Links to TA instruments getting-started guides (to be added)
+    - Published work: Supplementary information from several of our 
+papers, which spells out some of the chemical and mathematical 
+basis for the scripts and functions found in this repo.
 
-mtc-new-module/og ... variation as it was set up, current version (included in template)
-mtc-new-module/og-0.1 ... variation as it was set up, version in known working order (does not actually exist)
-mtc-new-module/fancy ... a variation with some improvements after bringing to Github (does not actually exist)
-mtc-new-module/fancy-1.0 ... a tagged "version" of fancy that will be reasonably static except for bug fixes
+## Existing planning & fitting models
+
+-	single_site: Association to a single type of initially vacant 
+identical, independent sites (Langmuir-Wiseman isotherm): Vary N, 
+dH, K
+	-	qd_fit_itc_single_site_demo.m
+	-	Lb_single_site.m
+	-	Lb_single_site_delta_v.m
+	-	qd_plan_itc_single_site_demo.m
+	-	qd_plan_itc_single_site_results.csv
+	-	qd_plan_itc_single_site_results.mat
+	-	This model is also available in NanoAnalyze; fits of 
+	representative data should give very similar parameter values: however, our approach is able to accommodate replicate backgrounds and global fits of the same reaction conducted under various experimental conditions at the same temperature.
 
 ## Attribution and license
 

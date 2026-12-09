@@ -1,7 +1,11 @@
 %% Global analysis and background/replicate handling: single site association and exchange demo
+% Attribution: Greytak Chemistry Laboratory - University of South Carolina.
+% Copyright Andrew B Greytak 2026 with applicable rights reserved by USC
+% github.com/greytak-chemistry-lab/mtc-itc-analysis
+% See projectname/LICENSE.md file for license info
+%
 % Upgrades to functionality, user interface, commenting will be made here
 % Success can be translated to other models!
-% Updated: August 2026 (MI)
 
 % ensure matlab-itc functions is at the top of your path 
 % setup_abg('mtc-itc-analysis')

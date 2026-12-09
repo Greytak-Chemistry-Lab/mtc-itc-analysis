@@ -107,5 +107,9 @@ dH, K
 > Copyright Andrew B Greytak with applicable rights reserved by the University of South Carolina. Email: `greytak@sc.edu`.
 >
 > This repository is shared via the GPLv3.0 license. See `LICENSE` file for details.
+>
+> Code in this repository arises in part from work supported by the National Science Foundation under Grants No. 2109064
+> and 2404405. Any opinions, findings, and conclusions or recommendations expressed in this material are those of the
+> author(s) and do not necessarily reflect the views of the National Science Foundation.
 
 

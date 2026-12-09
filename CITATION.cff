@@ -1,0 +1,56 @@
+cff-version: 1.2.0
+message: "If you use this toolbox, please cite the primary paper below."
+title: "Matlab toolbox for chemists: mtc-itc-analysis"
+version: 1.0.0
+date-released: 2026-12-08
+authors:
+  - family-names: "Greytak"
+    given-names: "Andrew"
+    orcid: "https://orcid.org/0000-0001-8978-6457"
+license: GPL-3.0
+
+preferred-citation:
+  type: article
+  title: "Thermodynamics of nanocrystal–ligand binding through isothermal titration calorimetry"
+  authors:
+    - family-names: "Greytak"
+      given-names: "Andrew B."
+    - family-names: "Abiodun"
+      given-names: "Sakiru L."
+    - family-names: "Burrell"
+      given-names: "Jennii M."
+    - family-names: "Cook"
+      given-names: "Emily N."
+    - family-names: "Jayaweera"
+      given-names: "Nuwanthaka P."
+    - family-names: "Islam"
+      given-names: "Md Moinul"
+    - family-names: "Shaker"
+      given-names: "Abdulla E"
+  journal: "Chemical Communications"
+  year: 2022
+  volume: 58
+  issue: 94
+  start: 13037
+  end: 13058
+  doi: "10.1039/d2cc05012a"
+
+references:
+  - type: article
+    title: "Competitive Anionic Exchange of Thiolate Ligands onto Aqueous Phosphonate-Capped Quantum Dots"
+    authors:
+      - family-names: "Dunlap"
+        given-names: "John H."
+      - family-names: "Jayaweera"
+        given-names: "Nuwanthaka P."
+      - family-names: "Pellechia"
+        given-names: "Perry J."
+      - family-names: "Greytak"
+        given-names: "Andrew B."
+    journal: "The Journal of Physical Chemistry C"
+    year: 2022
+    volume: 126
+    issue: 41
+    start: 17635
+    end: 17646
+    doi: "10.1021/acs.jpcc.2c05568"

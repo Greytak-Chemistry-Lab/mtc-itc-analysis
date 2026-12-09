@@ -1,0 +1,40 @@
+{
+  "title": "Matlab toolbox for chemists: mtc-itc-analysis",
+  "upload_type": "software",
+  "description": "<p>Matlab toolbox for chemists: mtc-itc-analysis.</p><p>If you use this toolbox, please cite the primary paper: Greytak et al. (2022), <em>Thermodynamics of nanocrystal–ligand binding through isothermal titration calorimetry</em>, <a href=\"https://doi.org/10.1039/d2cc05012a\">https://doi.org/10.1039/d2cc05012a</a>.</p><p>Additional reference: Dunlap et al. (2022), <em>Competitive Anionic Exchange of Thiolate Ligands onto Aqueous Phosphonate-Capped Quantum Dots</em>, <a href=\"https://doi.org/10.1021/acs.jpcc.2c05568\">https://doi.org/10.1021/acs.jpcc.2c05568</a>.</p>",
+  "version": "1.0.0",
+  "publication_date": "2026-12-08",
+  "creators": [
+    {
+      "name": "Greytak, Andrew",
+      "orcid": "0000-0001-8978-6457"
+    }
+  ],
+  "license": "gpl-3.0",
+  "access_right": "open",
+  "keywords": [
+    "research software",
+    "toolbox",
+    "mtc",
+    "itc",
+    "isothermal titration calorimetry"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.1039/d2cc05012a",
+      "scheme": "doi",
+      "relation": "isDescribedBy",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1021/acs.jpcc.2c05568",
+      "scheme": "doi",
+      "relation": "references",
+      "resource_type": "publication-article"
+    }
+  ],
+  "references": [
+    "Greytak, Andrew B.; Abiodun, Sakiru L.; Burrell, Jennii M.; Cook, Emily N.; Jayaweera, Nuwanthaka P.; Islam, Md Moinul; Shaker, Abdulla E (2022). Thermodynamics of nanocrystal–ligand binding through isothermal titration calorimetry. Chemical Communications, 58(94), 13037–13058. https://doi.org/10.1039/d2cc05012a",
+    "Dunlap, John H.; Jayaweera, Nuwanthaka P.; Pellechia, Perry J.; Greytak, Andrew B. (2022). Competitive Anionic Exchange of Thiolate Ligands onto Aqueous Phosphonate-Capped Quantum Dots. The Journal of Physical Chemistry C, 126(41), 17635–17646. https://doi.org/10.1021/acs.jpcc.2c05568"
+  ]
+}
